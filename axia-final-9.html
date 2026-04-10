@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>株式会社Axia.City | 多店舗サロン向け 生成AI経営OS研修</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Noto+Sans+JP:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#000;
+  --navy:#0B1F3B;
+  --nd:#060f1e;
+  --white:#fff;
+  --gold:#C9A14A;
+  --gb:rgba(201,161,74,0.25);
+  --silver:#C0C0C0;
+  --blue:#2F80ED;
+  --muted:rgba(255,255,255,0.54);
+  --m2:rgba(255,255,255,0.22);
+  --D:'DM Serif Display',serif;
+  --S:'DM Sans',sans-serif;
+  --J:'Noto Sans JP',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--J);font-weight:300;line-height:1.85;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1320px;margin:0 auto;padding:0 56px}
+.sec{padding:100px 0;border-top:1px solid var(--gb)}
+.sec-dark{padding:100px 0;background:var(--nd);border-top:1px solid var(--gb)}
+.sec-navy{padding:100px 0;background:var(--navy);border-top:1px solid var(--gb)}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;transition:all .4s}
+nav.on{background:rgba(0,0,0,.96);backdrop-filter:blur(20px);border-bottom:1px solid var(--gb)}
+.nw{max-width:1320px;margin:0 auto;padding:0 56px;height:72px;display:flex;align-items:center;justify-content:space-between}
+.nlogo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.nlogo img{height:34px;width:auto}
+.nlogo span{font-family:var(--S);font-size:15px;font-weight:500;color:var(--white)}
+.nm{display:flex;list-style:none}
+.nm a{display:block;font-family:var(--S);font-size:15px;color:var(--muted);text-decoration:none;padding:0 20px;height:72px;line-height:72px;transition:color .25s;border-bottom:1.5px solid transparent}
+.nm a:hover{color:var(--white);border-bottom-color:var(--gold)}
+.ncta{font-family:var(--S);font-size:15px;font-weight:500;color:var(--gold);border:.5px solid var(--gold);padding:10px 28px;text-decoration:none;transition:all .3s}
+.ncta:hover{background:var(--gold);color:var(--black)}
+
+/* BTNS */
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.06em;background:var(--gold);color:var(--black);padding:16px 40px;text-decoration:none;transition:all .3s;border:.5px solid var(--gold);cursor:pointer}
+.btn:hover{background:transparent;color:var(--gold)}
+
+/* EYEBROW */
+.ey{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.eyl{width:28px;height:1px;background:var(--gold);flex-shrink:0}
+.eyt{font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+h2.D{font-family:var(--D);font-size:clamp(36px,4.5vw,58px);font-weight:400;line-height:1.15}
+h2.D em{font-style:italic;color:var(--gold)}
+
+/* ICON */
+.ico{width:44px;height:44px;margin-bottom:18px;display:flex;align-items:center;justify-content:center}
+.ico svg{width:36px;height:36px;stroke:var(--gold);fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hbg{position:absolute;inset:0;background:#000}
+.hib{position:absolute;inset:0;background-image:url('https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/training-class_e083ac41.jpeg');background-size:cover;background-position:center;opacity:.35;filter:grayscale(20%)}
+.hov{position:absolute;inset:0;background:linear-gradient(105deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.65) 50%,rgba(11,31,59,.5) 100%)}
+.hgr{position:absolute;inset:0;opacity:.04;background-image:linear-gradient(rgba(255,255,255,.3) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.3) 1px,transparent 1px);background-size:72px 72px}
+.hbar{position:absolute;top:0;left:0;width:2px;height:100%;background:linear-gradient(to bottom,var(--gold),transparent 80%)}
+.hc{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 56px;flex:1;display:flex;flex-direction:column;justify-content:center;padding-top:72px;padding-bottom:80px}
+.hey{opacity:0;animation:U .9s .1s ease forwards}
+.htag{font-family:var(--S);font-size:15px;font-weight:300;color:var(--silver);letter-spacing:.06em;margin-bottom:20px;opacity:0;animation:U .9s .2s ease forwards}
+.hh1{font-family:var(--D);font-size:clamp(52px,8vw,120px);font-weight:400;line-height:1.0;letter-spacing:-.01em;margin-bottom:20px;opacity:0;animation:U .9s .3s ease forwards}
+.hh1 .gold{color:var(--gold);font-style:italic}
+.hh1 .wh{color:var(--white)}
+.hsub{font-size:15px;color:var(--muted);line-height:2.2;max-width:520px;margin-bottom:52px;opacity:0;animation:U .9s .45s ease forwards}
+.hsub .ac{color:var(--silver);font-weight:400}
+@keyframes U{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* PROBLEM */
+#problem{background:var(--navy);border-top:1px solid var(--gb);border-bottom:1px solid var(--gb);padding:56px 0;text-align:center}
+.pq{font-family:var(--D);font-size:clamp(24px,3vw,44px);font-weight:400;line-height:1.4}
+.pq .w{color:var(--white)}
+.pq .g{color:var(--gold);font-style:italic}
+
+/* CARD GRID */
+.dcg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--gb)}
+.dc{padding:52px 44px;border-right:1px solid var(--gb);display:flex;flex-direction:column;transition:background .4s;position:relative;overflow:hidden}
+.dc:last-child{border-right:none}
+.dc::after{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform .6s}
+.dc:hover{background:rgba(201,161,74,.04)}
+.dc:hover::after{transform:scaleX(1)}
+.dc-type{font-family:var(--S);font-size:15px;color:var(--muted);margin-bottom:10px}
+.dc-badge{display:inline-block;font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.1em;color:var(--gold);border:.5px solid var(--gb);padding:6px 16px;margin-bottom:20px;align-self:flex-start}
+.dc-name{font-family:var(--D);font-size:28px;font-weight:400;margin-bottom:6px;line-height:1.3}
+.dc-count{font-family:var(--S);font-size:15px;color:var(--blue);margin-bottom:16px}
+.dc-desc{font-size:15px;color:var(--muted);line-height:2;margin-bottom:20px}
+.dc-list{list-style:none;display:flex;flex-direction:column;gap:10px;flex:1;margin-bottom:24px}
+.dc-list li{font-size:15px;color:var(--silver);line-height:1.7;padding-left:20px;position:relative}
+.dc-list li::before{content:'';position:absolute;left:0;top:.72em;width:8px;height:.5px;background:var(--gold)}
+.dc-price{font-family:var(--D);font-size:28px;color:var(--gold);font-weight:400;margin-top:auto;padding-top:20px;border-top:1px solid var(--gb)}
+.dc-price-note{font-size:15px;color:var(--muted);margin-top:4px}
+.dc-hours{font-family:var(--D);font-size:28px;color:var(--gold);font-weight:400;margin-top:auto;padding-top:18px;border-top:1px solid var(--gb)}
+.dc-hours small{font-family:var(--S);font-size:15px;color:var(--muted);margin-left:6px}
+.dc-big{font-family:var(--D);font-size:clamp(52px,5.5vw,76px);font-weight:400;color:var(--white);line-height:1;letter-spacing:-.02em;margin-bottom:4px}
+.dc-big sup{font-size:.38em;color:var(--gold);vertical-align:baseline;margin-left:2px}
+.dc-unit{font-family:var(--S);font-size:15px;color:var(--gold);margin-bottom:18px}
+.dc-title{font-family:var(--D);font-size:22px;font-weight:400;margin-bottom:12px}
+.dc-body{font-size:15px;color:var(--muted);line-height:2;margin-bottom:20px}
+
+/* STATS */
+.su{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gb);border-top:none;text-align:center}
+.sui{padding:36px 20px;border-right:1px solid var(--gb);display:flex;flex-direction:column;align-items:center;gap:6px}
+.sui:last-child{border-right:none}
+.sn{font-family:var(--D);font-size:52px;font-weight:400;color:var(--gold);line-height:1}
+.sn small{font-family:var(--S);font-size:15px;color:var(--muted);margin-left:4px}
+.sl{font-size:15px;color:var(--muted)}
+
+/* SKILLS */
+.skg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--gb);margin-top:72px}
+.ski{padding:44px;border-right:1px solid var(--gb);border-bottom:1px solid var(--gb);transition:background .4s}
+.ski:hover{background:rgba(201,161,74,.04)}
+.ski:nth-child(3n){border-right:none}
+.ski:nth-child(4),.ski:nth-child(5),.ski:nth-child(6){border-bottom:none}
+.skt{font-family:var(--D);font-size:19px;font-weight:400;margin-bottom:10px}
+.skd{font-size:15px;color:var(--muted);line-height:1.9}
+
+/* STRENGTHS */
+.str{display:flex;flex-direction:column;border:1px solid var(--gb);margin-top:72px}
+.sti{padding:40px 52px;border-bottom:1px solid var(--gb);display:flex;gap:28px;align-items:flex-start;transition:background .4s}
+.sti:last-child{border-bottom:none}
+.sti:hover{background:rgba(201,161,74,.04)}
+.stn{font-family:var(--D);font-size:18px;font-style:italic;color:var(--gold);flex-shrink:0;width:22px;padding-top:2px}
+.sttit{font-family:var(--D);font-size:20px;font-weight:400;margin-bottom:8px}
+.std{font-size:15px;color:var(--muted);line-height:1.9}
+.stno{font-size:15px;color:var(--blue);margin-top:6px}
+
+/* VIDEO */
+.vnt{display:inline-block;font-family:var(--S);font-size:15px;color:var(--blue);border:.5px solid rgba(47,128,237,.4);padding:5px 16px;margin-bottom:56px}
+.vg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--gb)}
+.vc{padding:52px 44px;border-right:1px solid var(--gb);transition:background .4s}
+.vc:last-child{border-right:none}
+.vc:hover{background:rgba(201,161,74,.03)}
+.vtit{font-family:var(--D);font-size:20px;font-weight:400;margin-bottom:10px}
+.vd{font-size:15px;color:var(--muted);line-height:2}
+
+/* GALLERY */
+.gg{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--gb)}
+.gi{position:relative;overflow:hidden;border-right:1px solid var(--gb)}
+.gi:last-child{border-right:none}
+.gi img{width:100%;height:auto;object-fit:contain;display:block;filter:grayscale(20%) brightness(.82);transition:filter .7s}
+.gi:hover img{filter:grayscale(0%) brightness(.95)}
+.gcap{position:absolute;bottom:0;left:0;right:0;padding:18px 22px;background:linear-gradient(transparent,rgba(0,0,0,.78));font-size:15px;color:rgba(255,255,255,.72);line-height:1.5}
+
+/* INSTRUCTORS */
+.ig{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--gb);margin-top:72px}
+.icard{padding:64px 52px;border-right:1px solid var(--gb)}
+.icard:last-child{border-right:none}
+.itop{display:flex;gap:32px;align-items:flex-start;padding-bottom:36px;margin-bottom:36px;border-bottom:1px solid var(--gb)}
+.iphoto{width:160px;height:200px;object-fit:cover;object-position:top;flex-shrink:0;filter:grayscale(10%);border:.5px solid var(--gb)}
+.iname{font-family:var(--D);font-size:28px;font-weight:400;margin-bottom:8px}
+.irole{font-size:15px;color:var(--gold);margin-bottom:4px}
+.icomp{font-size:15px;color:var(--muted)}
+.isec{margin-bottom:24px}
+.isl{display:flex;align-items:center;gap:10px;font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.isl::before{content:'';width:16px;height:.5px;background:var(--gold)}
+.isec p{font-size:15px;color:var(--muted);line-height:2}
+.il{list-style:none;display:flex;flex-direction:column;gap:9px}
+.il li{font-size:15px;color:var(--muted);padding-left:18px;position:relative;line-height:1.8}
+.il li::before{content:'';position:absolute;left:0;top:.72em;width:8px;height:.5px;background:var(--gold)}
+
+/* PRICING */
+.prc{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--gb);margin-top:72px}
+.prcol{padding:44px;border-right:1px solid var(--gb)}
+.prcol:last-child{border-right:none}
+.prlab{font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.prp{font-family:var(--D);font-size:36px;font-weight:400;color:var(--white);line-height:1;margin-bottom:6px}
+.prn{font-size:15px;color:var(--muted)}
+.prtot{border:1px solid var(--gb);border-top:none;padding:52px;background:var(--black);display:flex;align-items:flex-start;justify-content:space-between;gap:60px;flex-wrap:wrap}
+.prtl{font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.prtnum{font-family:var(--D);font-size:clamp(44px,5vw,68px);font-weight:400;color:var(--gold);line-height:1}
+.prts{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.8}
+.prcon{display:flex;flex-direction:column;gap:12px;max-width:460px}
+.prcon li{font-size:15px;color:var(--muted);list-style:none;padding-left:20px;position:relative;line-height:1.9}
+.prcon li::before{content:'';position:absolute;left:0;top:.72em;width:8px;height:.5px;background:var(--gold)}
+.prex{border:1px solid var(--gb);border-top:none;padding:22px 52px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.prexl{font-family:var(--S);font-size:15px;font-weight:500;color:var(--muted);flex-shrink:0;text-transform:uppercase}
+.prexv{font-size:15px;color:var(--silver)}
+.prexv strong{color:var(--gold);font-weight:400}
+
+/* FAQ */
+.fl{border-top:1px solid var(--gb);margin-top:72px}
+.fi{border-bottom:1px solid var(--gb)}
+.fq{width:100%;background:none;border:none;color:var(--white);font-family:var(--J);font-size:15px;font-weight:300;text-align:left;padding:28px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;transition:color .3s}
+.fq:hover{color:var(--gold)}
+.fqi{display:flex;gap:18px;align-items:center;flex:1}
+.fnum{font-family:var(--D);font-style:italic;font-size:16px;color:var(--gold);flex-shrink:0;min-width:22px}
+.ficon{width:24px;height:24px;border:.5px solid var(--gb);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .3s;position:relative}
+.fi.open .ficon{border-color:var(--gold)}
+.ficon::before,.ficon::after{content:'';position:absolute;background:var(--gold);transition:all .35s}
+.ficon::before{width:10px;height:.5px}
+.ficon::after{width:.5px;height:10px}
+.fi.open .ficon::after{transform:rotate(90deg);opacity:0}
+.fa{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.22,1,.36,1)}
+.fai{padding:0 0 28px 40px;font-size:15px;color:var(--muted);line-height:2}
+.fi.open .fa{max-height:400px}
+
+/* CONTACT */
+.contact-inner{max-width:700px;margin:52px auto 0}
+.form{display:flex;flex-direction:column;gap:20px}
+.fg{display:flex;flex-direction:column;gap:8px}
+.flab{font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.req{color:var(--gold);margin-left:4px}
+.finp,.ftxt{background:transparent;border:none;border-bottom:.5px solid var(--gb);color:var(--white);font-family:var(--J);font-size:15px;font-weight:300;padding:12px 0;width:100%;outline:none;transition:border-color .3s;border-radius:0}
+.finp:focus,.ftxt:focus{border-bottom-color:var(--gold)}
+.ftxt{min-height:120px;resize:vertical;border:.5px solid var(--gb);padding:14px 16px}
+.ftxt:focus{border-color:var(--gold)}
+::placeholder{color:rgba(255,255,255,.18);font-size:14px}
+
+/* COMPANY */
+.ctab{width:100%;border-collapse:collapse;border-top:1px solid var(--gb);margin-top:64px}
+.ctab tr{border-bottom:1px solid var(--gb)}
+.ctab tr:hover td{background:rgba(201,161,74,.02)}
+.ctab td{padding:22px 0;font-size:15px;vertical-align:top;line-height:1.9;transition:background .25s}
+.ctab td:first-child{width:160px;font-family:var(--S);font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-right:40px}
+.ctab td:last-child{color:rgba(255,255,255,.82)}
+
+/* FOOTER */
+footer{background:var(--black);border-top:1px solid var(--gb);padding:48px 0}
+.fw{max-width:1320px;margin:0 auto;padding:0 56px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px}
+.flog{font-family:var(--D);font-size:18px;color:var(--gold);margin-bottom:8px}
+.fcop{font-size:15px;color:var(--muted)}
+.flinks{display:flex;gap:28px;list-style:none}
+.flinks a{font-family:var(--S);font-size:15px;color:var(--muted);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--gold)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:1024px){
+  .nw,.fw{padding:0 32px}
+  .nm{display:none}
+  .wrap{padding:0 32px}
+  .hc{padding:0 32px;padding-top:72px;padding-bottom:60px}
+  .sec,.sec-dark,.sec-navy{padding:72px 0}
+  .dcg,.vg,.skg,.ig{grid-template-columns:1fr}
+  .dc,.vc{border-right:none;border-bottom:1px solid var(--gb)}
+  .ski{border-right:none;border-bottom:1px solid var(--gb)}
+  .ski:last-child{border-bottom:none}
+  .su{grid-template-columns:1fr}
+  .sui{border-right:none;border-bottom:1px solid var(--gb)}
+  .sui:last-child{border-bottom:none}
+  .gg{grid-template-columns:1fr 1fr}
+  .gi{border-right:none;border-bottom:1px solid var(--gb)}
+  .icard{border-right:none;border-bottom:1px solid var(--gb)}
+  .prc{grid-template-columns:1fr}
+  .prcol{border-right:none;border-bottom:1px solid var(--gb)}
+  .prtot{flex-direction:column;gap:28px;padding:36px}
+  .prex{padding:18px 36px;flex-direction:column;gap:8px}
+  .contact-inner{max-width:100%}
+  .fw{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .nw{padding:0 20px}
+  .hc{padding:100px 20px 60px}
+  .wrap{padding:0 20px}
+  .gg{grid-template-columns:1fr 1fr}
+  .itop{flex-direction:column}
+  .iphoto{width:100%;height:auto}
+  .icard{padding:44px 24px}
+  .prtot{padding:28px 24px}
+  .prex{padding:16px 24px}
+  .fw{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nw">
+    <a class="nlogo" href="#">
+      <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/axia-beauty-college-logo_464412b8.jpeg" alt="Axia.City">
+      <span>株式会社Axia.City</span>
+    </a>
+    <ul class="nm">
+      <li><a href="/company-profile">会社案内</a></li>
+      <li><a href="#courses">研修一覧</a></li>
+      <li><a href="#instructor">講師紹介</a></li>
+      <li><a href="#pricing">料金</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+    <a href="#contact" class="ncta">無料相談</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hbg"></div>
+  <div class="hib"></div>
+  <div class="hov"></div>
+  <div class="hgr"></div>
+  <div class="hbar"></div>
+  <div class="hc">
+    <div class="ey hey">
+      <div class="eyl"></div>
+      <span class="eyt">多店舗サロン向け 生成AI経営OS研修</span>
+    </div>
+    <p class="htag">年商5億〜の多店舗サロンに特化した生成AI×経営OS構築プログラム</p>
+    <h1 class="hh1">
+      サロン経営を<br>
+      <span class="gold">"仕組み"</span><span class="wh">に</span><br>
+      変える。
+    </h1>
+    <p class="hsub">
+      属人経営から脱却し、AIで<span class="ac">"再現性のある経営"</span>を実装する。<br>
+      営業時間中に視聴できる動画研修プログラム。
+    </p>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<div id="problem">
+  <div class="wrap">
+    <p class="pq rv">
+      「AIを導入していない<span class="w">美容室は</span><br>
+      <span class="g">3年後どうなるか？」</span>
+    </p>
+  </div>
+</div>
+
+<!-- MERITS -->
+<div class="sec" id="merits" style="background:var(--black)">
+  <div class="wrap">
+    <div class="rv" style="margin-bottom:72px">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Benefits</span></div>
+      <h2 class="D">生成AIを学習する<br><em>3つのメリット</em></h2>
+      <p style="font-size:15px;color:var(--muted);line-height:2;margin-top:20px">
+        AI活用スキルの習得が、サロン経営の競争力を根本から変えます。<br>
+        業務効率化・アイデア創出・市場価値の三軸で、貴社の成長を加速します。
+      </p>
+    </div>
+    <div class="dcg rv">
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><path d="M12 18l4 4 8-8"/></svg></div>
+        <div class="dc-big">70<sup>%以上</sup></div>
+        <div class="dc-unit">業務時間削減</div>
+        <div class="dc-title">業務効率が劇的に向上</div>
+        <div class="dc-body">
+          SNS投稿、カウンセリングトーク作成、<br>
+          教育マニュアル制作などの時間を<br>
+          大幅に短縮。<br><br>
+          本来の施術業務に多くの時間を<br>
+          充てられます。
+        </div>
+        <ul class="dc-list">
+          <li>Instagram投稿の自動生成</li>
+          <li>カウンセリングトーク作成</li>
+          <li>教育マニュアルの自動生成</li>
+          <li>求人原稿の自動作成</li>
+          <li>売上分析の効率化</li>
+        </ul>
+      </div>
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M18 4l3.5 7 7.5 1-5.5 5.5 1.3 7.5L18 22l-6.8 3 1.3-7.5L7 12l7.5-1z"/></svg></div>
+        <div class="dc-big">85<sup>%向上</sup></div>
+        <div class="dc-unit">アイデア創出能力</div>
+        <div class="dc-title">新たなビジネス創出力</div>
+        <div class="dc-body">
+          AIとの協働で従来にない斬新なアイデアや<br>
+          解決策を生み出す能力が向上。<br><br>
+          新規メニュー開発に活かせます。
+        </div>
+        <ul class="dc-list">
+          <li>顧客分析からの新メニュー提案</li>
+          <li>物販提案トークの最適化</li>
+          <li>競合優位性のある戦略立案</li>
+          <li>売上予測による経営判断</li>
+          <li>業務自動化システム構築</li>
+        </ul>
+      </div>
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M18 4v28M4 18h28"/><circle cx="18" cy="18" r="12"/></svg></div>
+        <div class="dc-big">2026<sup>年必須</sup></div>
+        <div class="dc-unit">デジタル人材スキル</div>
+        <div class="dc-title">市場価値・競争力UP</div>
+        <div class="dc-body">
+          AI活用スキルを持つ美容師の需要は<br>
+          今後ますます高まります。<br><br>
+          サロンの競争力強化と<br>
+          キャリアアップに直結します。
+        </div>
+        <ul class="dc-list">
+          <li>AI人材としての市場価値向上</li>
+          <li>DX推進の中核人材として活躍</li>
+          <li>次世代リーダーとしての差別化</li>
+          <li>キャリアアップの可能性拡大</li>
+          <li>「使う」から「作る」人材へ</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<div class="sec-dark" id="courses">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Curriculum</span></div>
+      <h2 class="D">3つの講座で<em>完全習得</em></h2>
+      <p style="font-size:15px;color:var(--muted);line-height:2;margin-top:14px;margin-bottom:60px">
+        ベーシックから始め、実践・応用へと段階的にスキルアップ。<br>
+        全36時間で美容室経営に直結するAI活用力を完全習得します。
+      </p>
+    </div>
+    <div class="dcg rv">
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M18 5c-7.2 0-13 5.8-13 13s5.8 13 13 13 13-5.8 13-13"/><path d="M25 5h6v6"/><path d="M31 5L18 18"/></svg></div>
+        <div class="dc-badge">ベーシック</div>
+        <div class="dc-name">生成AIの基礎</div>
+        <div class="dc-desc">生成AIの基本を理解し、美容室での活用方法を習得。ChatGPTの使い方から安全な活用方法まで学びます。</div>
+        <ul class="dc-list">
+          <li>ChatGPTとは何か</li>
+          <li>AIでできること／できないこと</li>
+          <li>美容室での活用事例</li>
+          <li>安全な使い方</li>
+        </ul>
+        <div class="dc-hours">12<small>時間</small></div>
+      </div>
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><rect x="6" y="6" width="24" height="24" rx="2"/><path d="M12 18h12M18 12v12"/></svg></div>
+        <div class="dc-badge">アドバンス</div>
+        <div class="dc-name">現場で使える<br>実践プロンプト</div>
+        <div class="dc-desc">AIで美容室の業務を加速させる実践スキルを習得。<br>美容師専用プロンプトを多数用意。</div>
+        <ul class="dc-list">
+          <li>Instagram投稿自動生成</li>
+          <li>カウンセリングトーク作成</li>
+          <li>スタッフ教育マニュアル作成</li>
+          <li>求人原稿自動作成</li>
+          <li>売上分析</li>
+          <li>物販提案トーク生成</li>
+        </ul>
+        <div class="dc-hours">12<small>時間</small></div>
+      </div>
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M10 26L26 10M14 10h-4v4M26 22v4h-4"/><circle cx="18" cy="18" r="4"/></svg></div>
+        <div class="dc-badge">プロフェッショナル</div>
+        <div class="dc-name">AIで"仕組み"を作る</div>
+        <div class="dc-desc">AIを活用したツール制作やシステム構築まで完遂する力を習得。<br>「使う」から「作る」へ。</div>
+        <ul class="dc-list">
+          <li>Claude Code活用</li>
+          <li>顧客分析ツール制作</li>
+          <li>予約管理補助ツール制作</li>
+          <li>売上予測システム</li>
+          <li>業務自動化システム構築</li>
+        </ul>
+        <div class="dc-hours">12<small>時間</small></div>
+      </div>
+    </div>
+    <div class="su rv">
+      <div class="sui"><div class="sn">36<small>時間</small></div><div class="sl">総学習時間</div></div>
+      <div class="sui"><div class="sn">3<small>コース</small></div><div class="sl">段階的カリキュラム</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- PROGRAMS -->
+<div class="sec" id="programs" style="background:var(--black)">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Advanced Programs</span></div>
+      <h2 class="D">サロン経営を加速させる<em>研修</em></h2>
+    </div>
+    <div class="dcg rv" style="margin-top:64px">
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M18 8c-5.5 0-10 4.5-10 10s4.5 10 10 10 10-4.5 10-10"/><path d="M18 8v10l6 4"/><path d="M26 6l4 4-4 4"/></svg></div>
+        <div class="dc-type">経営者研修</div>
+        <div class="dc-name">Axia.PRO</div>
+        <div class="dc-count">12回コース</div>
+        <div class="dc-desc">全国の有名講師が毎週登壇。"5年で20店舗展開"を理念にサロン経営を学ぶ。</div>
+        <ul class="dc-list">
+          <li>毎週火曜日開催（3ヶ月間）</li>
+          <li>全国の有名講師が毎週登壇</li>
+          <li>"5年で20店舗展開"を理念に学ぶ</li>
+          <li>経営者同士のネットワーク構築</li>
+        </ul>
+        <div class="dc-price">44万円（税込）</div>
+        <div class="dc-price-note">全額一括</div>
+      </div>
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><rect x="6" y="12" width="24" height="18" rx="2"/><path d="M12 12v-4a6 6 0 0 1 12 0v4"/><path d="M18 20v4"/></svg></div>
+        <div class="dc-type">幹部研修</div>
+        <div class="dc-name">Axia.Exclusive</div>
+        <div class="dc-count">12回コース</div>
+        <div class="dc-desc">講師がサロンに訪問し、幹部・店長・次期店長を育成。経営OSを制作・強化する研修。</div>
+        <ul class="dc-list">
+          <li>月１回の１年間研修コース</li>
+          <li>講師がサロンに訪問して指導</li>
+          <li>幹部・店長・次期店長を育成</li>
+          <li>経営OSの制作・強化</li>
+        </ul>
+        <div class="dc-price">22万円/月（税込）</div>
+        <div class="dc-price-note">月額制</div>
+      </div>
+      <div class="dc">
+        <div class="ico"><svg viewBox="0 0 36 36"><circle cx="18" cy="12" r="6"/><path d="M6 30c0-6.6 5.4-12 12-12s12 5.4 12 12"/><path d="M26 18l4 4-4 4"/></svg></div>
+        <div class="dc-type">スタッフ育成研修</div>
+        <div class="dc-name">Axia.mini</div>
+        <div class="dc-count">12回コース</div>
+        <div class="dc-desc">講師がサロンに訪問し、スタッフの売上を向上。次世代エースを育成し生産性を強化。</div>
+        <ul class="dc-list">
+          <li>月１回の１年間研修コース</li>
+          <li>講師がサロンに訪問して指導</li>
+          <li>スタッフの売上向上を実現</li>
+          <li>次世代エースの育成</li>
+        </ul>
+        <div class="dc-price">22万円/月（税込）</div>
+        <div class="dc-price-note">月額制</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px" class="rv">
+      <a href="#contact" class="btn">研修の詳細を聞く</a>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="sec-navy" id="skills">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Competencies</span></div>
+      <h2 class="D">研修で得られる<em>スキル</em></h2>
+    </div>
+    <div class="skg rv">
+      <div class="ski">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M6 18h10M20 18h10"/><path d="M12 12l-6 6 6 6"/><path d="M24 12l6 6-6 6"/></svg></div>
+        <div class="skt">AIツールの使い分け</div>
+        <div class="skd">ChatGPT・Claude等を目的に合わせて効果的に使い分ける能力を習得</div>
+      </div>
+      <div class="ski">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M8 30V20M14 30V12M20 30V18M26 30V8"/><path d="M4 30h32"/></svg></div>
+        <div class="skt">業務効率化</div>
+        <div class="skd">日常業務をAIで効率化し、施術に集中できる<br>環境を構築</div>
+      </div>
+      <div class="ski">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M9 31V9h18v22"/><path d="M5 31h26"/><path d="M14 9V5h8v4"/><path d="M13 17h10M13 22h7"/></svg></div>
+        <div class="skt">コンテンツ制作</div>
+        <div class="skd">Instagram投稿、求人原稿、教育マニュアルの自動生成スキル</div>
+      </div>
+      <div class="ski">
+        <div class="ico"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="12"/><path d="M18 10v8l5 5"/></svg></div>
+        <div class="skt">データ分析活用</div>
+        <div class="skd">売上分析・顧客分析データの解析とビジネス意思決定への活用</div>
+      </div>
+      <div class="ski">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M10 26L26 10M14 10h-4v4M26 22v4h-4"/></svg></div>
+        <div class="skt">ツール・システム制作</div>
+        <div class="skd">顧客分析ツール、予約管理補助ツール等の<br>制作スキル</div>
+      </div>
+      <div class="ski">
+        <div class="ico"><svg viewBox="0 0 36 36"><path d="M28 12a12 12 0 1 1-4-4"/><path d="M28 6v6h-6"/></svg></div>
+        <div class="skt">業務自動化</div>
+        <div class="skd">売上予測システムや業務自動化システムの<br>構築方法</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STRENGTHS -->
+<div class="sec-dark" id="strengths">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Why Axia.City</span></div>
+      <h2 class="D">それぞれの講座の<em>強み</em></h2>
+      <p style="font-size:15px;color:var(--muted);line-height:2;margin-top:20px;margin-bottom:52px">
+        座学だけでなく実際に手を動かして「できる」まで徹底サポート。<br>
+        美容室の現場に直結する実践力を養成します。
+      </p>
+    </div>
+    <div class="str rv">
+      <div class="sti">
+        <div class="stn">1</div>
+        <div>
+          <div class="sttit">超実践的カリキュラム</div>
+          <div class="std">座学だけでなく実際に手を動かして「できる」まで徹底サポート。明日から使える実用的な内容を厳選。</div>
+          <div class="stno">美容室の現場で明日から使える実用的な内容</div>
+        </div>
+      </div>
+      <div class="sti">
+        <div class="stn">2</div>
+        <div>
+          <div class="sttit">美容師特化</div>
+          <div class="std">美容師専用のプロンプトや活用事例を多数用意。専門用語を知らなくてもAIを使いこなせます。</div>
+          <div class="stno">美容師専用プロンプトで即実践</div>
+        </div>
+      </div>
+      <div class="sti">
+        <div class="stn">3</div>
+        <div>
+          <div class="sttit">「使う」から「作る」へ</div>
+          <div class="std">AIツールの活用だけでなく、顧客分析ツールや売上予測システムなど自分で仕組みを作る力を養成。</div>
+          <div class="stno">AIで経営の仕組みを自ら構築</div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:40px" class="rv">
+      <a href="#contact" class="btn">研修の詳細を聞く</a>
+    </div>
+  </div>
+</div>
+
+<!-- VIDEO FEATURES -->
+<div class="sec" id="vfeatures" style="background:var(--black)">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">e-Learning</span></div>
+      <h2 class="D">動画で学ぶAI研修の<em>特徴</em></h2>
+      <div style="margin-top:16px"><span class="vnt">※eラーニング視聴期間：6ヶ月間</span></div>
+    </div>
+    <div class="vg rv">
+      <div class="vc">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+          <div class="ico" style="margin-bottom:0"><svg viewBox="0 0 36 36"><rect x="4" y="6" width="28" height="20" rx="2"/><path d="M12 32h12M18 26v6"/><path d="M15 16l8-4-8-4v8z"/></svg></div>
+          <span style="font-family:var(--D);font-size:40px;color:rgba(255,255,255,.08);line-height:1">01</span>
+        </div>
+        <div class="vtit">営業時間中に視聴して学べる</div>
+        <div class="vd">動画研修だからサロンの営業時間中にスタッフが交代で視聴可能。現場を止めずに学習を進められます。スマホやPCからいつでもアクセス。</div>
+      </div>
+      <div class="vc">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+          <div class="ico" style="margin-bottom:0"><svg viewBox="0 0 36 36"><path d="M28 12a12 12 0 1 1-4-4"/><path d="M28 6v6h-6"/></svg></div>
+          <span style="font-family:var(--D);font-size:40px;color:rgba(255,255,255,.08);line-height:1">02</span>
+        </div>
+        <div class="vtit">繰り返し視聴による理解の深化</div>
+        <div class="vd">一度で覚えきれなくても何度でも視聴OK。繰り返し学習で研修内容の定着を助けます。</div>
+      </div>
+      <div class="vc">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+          <div class="ico" style="margin-bottom:0"><svg viewBox="0 0 36 36"><path d="M18 6v24M6 18h24"/><circle cx="18" cy="18" r="12"/></svg></div>
+          <span style="font-family:var(--D);font-size:40px;color:rgba(255,255,255,.08);line-height:1">03</span>
+        </div>
+        <div class="vtit">均一な教育の提供</div>
+        <div class="vd">全スタッフに同じ内容の研修を提供でき、教育のムラが生じません。全体的な業務効率の向上に繋がります。</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div class="sec-dark" id="gallery">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Gallery</span></div>
+      <h2 class="D">研修の<em>様子</em></h2>
+      <p style="font-size:15px;color:var(--muted);margin-top:12px;margin-bottom:52px">全国の美容室経営者・幹部が参加する実践型研修プログラム</p>
+    </div>
+    <div class="gg rv">
+      <div class="gi"><img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/training-group-1_a1f52613.jpeg" alt="研修受講者との集合写真"><div class="gcap">研修受講者との集合写真</div></div>
+      <div class="gi"><img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/training-class_e083ac41.jpeg" alt="AI活用の実践講義風景"><div class="gcap">AI活用の実践講義風景</div></div>
+      <div class="gi"><img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/training-group-2_4f4c754c.jpeg" alt="全国から集まった受講者たち"><div class="gcap">全国から集まった受講者たち</div></div>
+      <div class="gi"><img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/training-group-3_76cd33d6.jpeg" alt="少人数制の実践ワークショップ"><div class="gcap">少人数制の実践ワークショップ</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- INSTRUCTORS -->
+<div class="sec" id="instructor" style="background:var(--black)">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Instructors</span></div>
+      <h2 class="D">講師<em>紹介</em></h2>
+    </div>
+    <div class="ig rv">
+      <div class="icard">
+        <div class="itop">
+          <img class="iphoto" src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/instructor-akiba_dec08768.jpeg" alt="秋葉 湧">
+          <div>
+            <div class="iname">秋葉 湧</div>
+            <div class="irole">株式会社Axia.City 代表</div>
+            <div class="icomp">美容経営コンサルタント</div>
+          </div>
+        </div>
+        <div class="isec"><div class="isl">略歴</div><p>茨城県出身。19歳で美容業界に入り、23歳で独立。23〜29歳まで美容室を経営し、現場運営・人材育成・組織構築を実践。その後、現場経営の知見を体系化し教育事業へ転換。</p></div>
+        <div class="isec"><div class="isl">実績・活動</div><ul class="il"><li>大学講師として「美容×キャリア×経営」を指導</li><li>美容学校のM&Aに参画し理事長に就任</li><li>年間400本を超えるセミナー登壇</li><li>AI・Notionを活用した経営管理システム構築</li><li>KPI設計／幹部育成／組織再構築支援</li></ul></div>
+        <div class="isec"><div class="isl">専門領域</div><p>現場経営者としての実体験と教育者としての体系化能力を掛け合わせた"感覚に頼らない経営設計"が強み。美容業界向け教育事業を通じ「属人経営からの脱却」「AI活用による生産性向上」を支援。</p></div>
+      </div>
+      <div class="icard">
+        <div class="itop">
+          <img class="iphoto" src="https://d2xsxph8kpxj0f.cloudfront.net/310519663483844307/LXuyXxdow5ig2BbE4QtkNH/instructor-mochizuki_9fc1a49e.jpeg" alt="望月 真也">
+          <div>
+            <div class="iname">望月 真也</div>
+            <div class="irole">株式会社M.O.E 代表取締役</div>
+            <div class="icomp">多店舗サロン経営者</div>
+          </div>
+        </div>
+        <div class="isec"><div class="isl">略歴</div><p>2015年10月に株式会社M.O.Eを設立。神奈川県平塚市にflammeum平塚店をオープン。翌年アイラッシュサロンを開業。起業当初から正社員雇用にこだわり、若手教育・リーダー育成を実践しながら多店舗展開を推進。</p></div>
+        <div class="isec"><div class="isl">事業規模</div><ul class="il"><li>トータルビューティーサロン 21店舗展開</li><li>美容室 flammeum 20店舗</li><li>マツエクサロン Richell eyelash 3店舗</li><li>正社員数 430名</li></ul></div>
+        <div class="isec"><div class="isl">企業理念</div><p>"業界革命" — 正社員雇用と若手育成を軸にした多店舗展開で美容業界の常識を変える。実体験に基づきAI活用による経営効率化と人材育成の両立を実現。</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="sec-dark" id="pricing">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Pricing</span></div>
+      <h2 class="D">研修<em>価格</em></h2>
+      <p style="font-size:15px;color:var(--muted);margin-top:14px">美容師特化の生成AI実践講座（全36時間・3コースセット）</p>
+    </div>
+    <div class="rv">
+      <div class="prc">
+        <div class="prcol"><div class="prlab">ベーシック</div><div class="prp">40万円</div><div class="prn">（税込）/ 1名あたり / 12時間</div></div>
+        <div class="prcol"><div class="prlab">アドバンス</div><div class="prp">40万円</div><div class="prn">（税込）/ 1名あたり / 12時間</div></div>
+        <div class="prcol"><div class="prlab">プロフェッショナル</div><div class="prp">40万円</div><div class="prn">（税込）/ 1名あたり / 12時間</div></div>
+      </div>
+      <div class="prtot">
+        <div>
+          <div class="prtl">3コースセット受講（必須）</div>
+          <div class="prtnum">120万円<span style="font-family:var(--S);font-size:16px;font-weight:300;color:var(--muted);margin-left:8px">（税込）</span></div>
+          <div class="prts">1名あたり：1コース40万円 × 3コース ＝ 120万円</div>
+        </div>
+        <ul class="prcon">
+          <li>3コース（ベーシック・アドバンス・プロフェッショナル）のセット受講が必須です</li>
+          <li>1社あたり4名以上でのお申込みが必要です</li>
+          <li>営業時間中に視聴して学ぶ動画研修（eラーニング）形式です</li>
+          <li>eラーニング視聴期間：6ヶ月間</li>
+        </ul>
+      </div>
+      <div class="prex">
+        <span class="prexl">受講例</span>
+        <p class="prexv">4名受講の場合：40万円 × 4名 × 3コース ＝ <strong>480万円（税込）</strong></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ -->
+<div class="sec" id="faq" style="background:var(--black)">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">FAQ</span></div>
+      <h2 class="D">よくある<em>質問</em></h2>
+    </div>
+    <div class="fl rv">
+      <div class="fi"><button class="fq"><div class="fqi"><span class="fnum">１.</span><span>研修の利用料金はどのようになっていますか？</span></div><span class="ficon"></span></button><div class="fa"><div class="fai">3コースセット受講が必須で、1名あたり合計120万円（税込）となります。1社あたり4名以上でのお申込みが必要となります。</div></div></div>
+      <div class="fi"><button class="fq"><div class="fqi"><span class="fnum">２.</span><span>申し込み後、どれくらいで受講開始になりますか？</span></div><span class="ficon"></span></button><div class="fa"><div class="fai">お申込み後、ご入金確認次第、通常5営業日以内にeラーニングシステムへのアクセス情報をお送りします。その後すぐに受講を開始いただけます。</div></div></div>
+      <div class="fi"><button class="fq"><div class="fqi"><span class="fnum">３.</span><span>研修についてもっと詳しく知りたいです。</span></div><span class="ficon"></span></button><div class="fa"><div class="fai">お問い合わせフォームよりご連絡いただければ、担当者より詳細をご説明します。初回相談は無料ですのでお気軽にご連絡ください。</div></div></div>
+      <div class="fi"><button class="fq"><div class="fqi"><span class="fnum">５.</span><span>何名から受講できますか？</span></div><span class="ficon"></span></button><div class="fa"><div class="fai">1社あたり4名以上でのお申込みが必要です。スタッフ全員への均一な教育を提供するため、複数名での受講を推奨しています。</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec-navy" id="contact">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Contact</span></div>
+      <h2 class="D">お問い<em>合わせ</em></h2>
+      <p style="font-size:15px;color:var(--muted);margin-top:16px">まずはお気軽にお問い合わせください！</p>
+    </div>
+    <div class="contact-inner rv">
+      <form class="form" onsubmit="return false">
+        <div class="fg"><label class="flab">会社名・サロン名</label><input class="finp" type="text" placeholder="例：○○ヘアサロン"></div>
+        <div class="fg"><label class="flab">お名前<span class="req">*</span></label><input class="finp" type="text" placeholder="例：山田 太郎"></div>
+        <div class="fg"><label class="flab">メールアドレス<span class="req">*</span></label><input class="finp" type="email" placeholder="例：info@example.com"></div>
+        <div class="fg"><label class="flab">電話番号</label><input class="finp" type="tel" placeholder="例：090-0000-0000"></div>
+        <div class="fg"><label class="flab">お問い合わせ内容<span class="req">*</span></label><textarea class="ftxt" placeholder="ご質問・ご相談内容をご記入ください"></textarea></div>
+        <button class="btn" style="width:100%;border:none;justify-content:center">送信する</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- COMPANY -->
+<div class="sec-dark" id="company">
+  <div class="wrap">
+    <div class="rv">
+      <div class="ey"><div class="eyl"></div><span class="eyt">Company</span></div>
+      <h2 class="D">会社<em>概要</em></h2>
+    </div>
+    <table class="ctab rv">
+      <tr><td>会社名</td><td>株式会社Axia.City</td></tr>
+      <tr><td>代表者</td><td>秋葉 湧</td></tr>
+      <tr><td>所在地</td><td>福岡県福岡市博多区上川端町3-6</td></tr>
+      <tr><td>メール</td><td>info@axia-city.jp</td></tr>
+      <tr><td>事業内容</td><td>美容業界専門の教育会社。経営者・幹部向けにAI活用研修・KPI設計支援・組織マネジメント再構築・Notion経営OS導入支援を提供。</td></tr>
+    </table>
+    <div style="margin-top:36px;padding-top:24px;border-top:1px solid var(--gb);font-size:15px;color:var(--muted);line-height:2" class="rv">
+      株式会社Axia.City｜福岡県福岡市博多区上川端町3-6｜info@axia-city.jp
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fw">
+    <div>
+      <div class="flog">Axia.City</div>
+      <div class="fcop">© 2026 株式会社Axia.City All Rights Reserved.</div>
+    </div>
+    <ul class="flinks">
+      <li><a href="/company-profile">会社案内</a></li>
+      <li><a href="#contact">お問い合わせ</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{nav.classList.toggle('on',window.scrollY>50)},{passive:true});
+const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),+e.target.dataset.d||0);io.unobserve(e.target)}})},{threshold:.1});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.dataset.d=(i%3)*90;io.observe(el)});
+document.querySelectorAll('.fq').forEach(btn=>{btn.addEventListener('click',()=>{const item=btn.closest('.fi');const isOpen=item.classList.contains('open');document.querySelectorAll('.fi').forEach(i=>i.classList.remove('open'));if(!isOpen)item.classList.add('open')})});
+</script>
+</body>
+</html>
